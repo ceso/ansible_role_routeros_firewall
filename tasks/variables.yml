@@ -1,0 +1,11 @@
+---
+# roles/ansible_role_routeros_firewall/tasks/variables.yml
+
+- name: variables | Validate that IPv4 filter rules are set
+  ansible.builtin.assert:
+    that:
+      - routeros_firewall_ipv4_filter_rules | length > 0
+    fail_msg: "routeros_firewall_ipv4_filter_rules must have rules: an empty table accepts everything."
+    quiet: true
+
+# eof

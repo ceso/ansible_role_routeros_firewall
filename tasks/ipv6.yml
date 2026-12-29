@@ -1,0 +1,53 @@
+---
+# roles/ansible_role_routeros_firewall/tasks/ipv6.yml
+
+# * Order matters: the rules use the address lists, and the drops of raw come last, once filter accepts the running API connection
+- name: ipv6 | Configure IPv6 address lists
+  community.routeros.api_modify:
+    path: ipv6 firewall address-list
+    data: "{{ routeros_firewall_ipv6_address_lists }}"
+    restrict:
+      - field: list
+        values: "{{ routeros_firewall_ipv6_address_list_names }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [address_lists]
+
+- name: ipv6 | Configure IPv6 mangle rules
+  community.routeros.api_modify:
+    path: ipv6 firewall mangle
+    data: "{{ routeros_firewall_ipv6_mangle_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [mangle]
+
+- name: ipv6 | Configure IPv6 NAT rules
+  community.routeros.api_modify:
+    path: ipv6 firewall nat
+    data: "{{ routeros_firewall_ipv6_nat_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [nat]
+
+- name: ipv6 | Configure IPv6 filter rules
+  community.routeros.api_modify:
+    path: ipv6 firewall filter
+    data: "{{ routeros_firewall_ipv6_filter_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [filter]
+
+- name: ipv6 | Configure IPv6 raw rules
+  community.routeros.api_modify:
+    path: ipv6 firewall raw
+    data: "{{ routeros_firewall_ipv6_raw_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [raw]
+
+# eof

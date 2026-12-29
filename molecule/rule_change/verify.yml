@@ -1,0 +1,133 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/rule_change/verify.yml
+
+- name: Verify
+  hosts: routeros
+  gather_facts: false
+  module_defaults:
+    group/community.routeros.api: "{{ routeros_api }}"
+  tasks:
+    - name: verify | Read IPv4 filter rules
+      community.routeros.api_info:
+        path: ip firewall filter
+        hide_defaults: false
+      register: __molecule_filter_result
+
+    - name: verify | Check the order of the IPv4 filter rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_filter_result['result'] | map(attribute='comment') | list == ['accept established', 'accept icmp', 'accept test network', 'drop input', 'drop forward']
+
+    - name: verify | Read IPv4 NAT rules
+      community.routeros.api_info:
+        path: ip firewall nat
+        hide_defaults: false
+      register: __molecule_nat_result
+
+    - name: verify | Check the order of the IPv4 NAT rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_nat_result['result'] | map(attribute='comment') | list == ['masquerade test network']
+
+    - name: verify | Read IPv4 mangle rules
+      community.routeros.api_info:
+        path: ip firewall mangle
+        hide_defaults: false
+      register: __molecule_mangle_result
+
+    - name: verify | Check the order of the IPv4 mangle rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_mangle_result['result'] | map(attribute='comment') | list == ['passthrough forward']
+
+    - name: verify | Read IPv4 raw rules
+      community.routeros.api_info:
+        path: ip firewall raw
+        hide_defaults: false
+      register: __molecule_raw_result
+
+    - name: verify | Check the order of the IPv4 raw rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_raw_result['result'] | map(attribute='comment') | list == ['accept test network raw']
+
+    - name: verify | Read IPv4 address lists
+      community.routeros.api_info:
+        path: ip firewall address-list
+        hide_defaults: false
+      register: __molecule_address_list_result
+
+    - name: verify | Check the IPv4 address list
+      ansible.builtin.assert:
+        that:
+          - __molecule_address_list_result['result'] | length == 1
+          - __molecule_address_list_result['result'][0]['list'] == 'AL_TEST'
+          - __molecule_address_list_result['result'][0]['address'] == '192.0.2.0/24'
+
+    - name: verify | Read connection tracking
+      community.routeros.api_info:
+        path: ip firewall connection tracking
+        hide_defaults: false
+      register: __molecule_connection_tracking_result
+
+    - name: verify | Check connection tracking
+      ansible.builtin.assert:
+        that:
+          - not __molecule_connection_tracking_result['result'][0]['loose-tcp-tracking']
+
+    - name: verify | Read IPv6 address lists
+      community.routeros.api_info:
+        path: ipv6 firewall address-list
+        hide_defaults: false
+      register: __molecule_ipv6_address_list_result
+
+    - name: verify | Check there are no IPv6 address lists
+      ansible.builtin.assert:
+        that:
+          - __molecule_ipv6_address_list_result['result'] | length == 0
+
+    - name: verify | Read IPv6 filter rules
+      community.routeros.api_info:
+        path: ipv6 firewall filter
+        hide_defaults: false
+      register: __molecule_ipv6_filter_result
+
+    - name: verify | Check there are no IPv6 filter rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_ipv6_filter_result['result'] | length == 0
+
+    - name: verify | Read IPv6 NAT rules
+      community.routeros.api_info:
+        path: ipv6 firewall nat
+        hide_defaults: false
+      register: __molecule_ipv6_nat_result
+
+    - name: verify | Check there are no IPv6 NAT rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_ipv6_nat_result['result'] | length == 0
+
+    - name: verify | Read IPv6 mangle rules
+      community.routeros.api_info:
+        path: ipv6 firewall mangle
+        hide_defaults: false
+      register: __molecule_ipv6_mangle_result
+
+    - name: verify | Check there are no IPv6 mangle rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_ipv6_mangle_result['result'] | length == 0
+
+    - name: verify | Read IPv6 raw rules
+      community.routeros.api_info:
+        path: ipv6 firewall raw
+        hide_defaults: false
+      register: __molecule_ipv6_raw_result
+
+    - name: verify | Check there are no IPv6 raw rules
+      ansible.builtin.assert:
+        that:
+          - __molecule_ipv6_raw_result['result'] | length == 0
+
+# eof

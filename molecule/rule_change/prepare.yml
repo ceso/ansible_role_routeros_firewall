@@ -1,0 +1,12 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/rule_change/prepare.yml
+
+- name: Prepare
+  hosts: routeros
+  gather_facts: false
+  module_defaults:
+    group/community.routeros.api: "{{ routeros_api }}"
+  roles:
+    - role: ansible_role_routeros_firewall
+
+# eof

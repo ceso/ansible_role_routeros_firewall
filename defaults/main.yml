@@ -1,0 +1,76 @@
+---
+# roles/ansible_role_routeros_firewall/defaults/main.yml
+
+# Connection tracking
+# @var routeros_firewall_ipv4_connection_tracking:description: >
+# Options of `/ip firewall connection tracking`, with the names of RouterOS
+# @end
+routeros_firewall_ipv4_connection_tracking:
+  enabled: "auto"
+
+# IPv4 address lists
+# @var routeros_firewall_ipv4_address_list_names:description: >
+# Address lists the role manages: their other entries are removed, any other list is left untouched
+# @end
+routeros_firewall_ipv4_address_list_names: []
+# @var routeros_firewall_ipv4_address_lists:description: >
+# `/ip firewall address-list` RouterOS entries of the lists named in `routeros_firewall_ipv4_address_list_names`
+# @end
+routeros_firewall_ipv4_address_lists: []
+
+# IPv4 rules
+# @var routeros_firewall_ipv4_mangle_rules:description: >
+# `/ip firewall mangle` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv4_mangle_rules: []
+# @var routeros_firewall_ipv4_nat_rules:description: >
+# `/ip firewall nat` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv4_nat_rules: []
+# @var routeros_firewall_ipv4_filter_rules:description: >
+# `/ip firewall filter` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# Required
+# @end
+routeros_firewall_ipv4_filter_rules: []
+# @var routeros_firewall_ipv4_raw_rules:description: >
+# `/ip firewall raw` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv4_raw_rules: []
+
+# IPv6 address lists
+# @var routeros_firewall_ipv6_address_list_names:description: >
+# Address lists the role manages: their other entries are removed, any other list is left untouched
+# @end
+routeros_firewall_ipv6_address_list_names: []
+# @var routeros_firewall_ipv6_address_lists:description: >
+# `/ipv6 firewall address-list` RouterOS entries of the lists named in `routeros_firewall_ipv6_address_list_names`
+# @end
+routeros_firewall_ipv6_address_lists: []
+
+# IPv6 rules
+# @var routeros_firewall_ipv6_mangle_rules:description: >
+# `/ipv6 firewall mangle` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv6_mangle_rules: []
+# @var routeros_firewall_ipv6_nat_rules:description: >
+# `/ipv6 firewall nat` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv6_nat_rules: []
+# @var routeros_firewall_ipv6_filter_rules:description: >
+# `/ipv6 firewall filter` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv6_filter_rules: []
+# @var routeros_firewall_ipv6_raw_rules:description: >
+# `/ipv6 firewall raw` RouterOS entries, in the order they have on the device
+# Replaces every rule of its table
+# @end
+routeros_firewall_ipv6_raw_rules: []
+
+# eof

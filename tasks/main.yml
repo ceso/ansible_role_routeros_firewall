@@ -1,0 +1,25 @@
+---
+# roles/ansible_role_routeros_firewall/tasks/main.yml
+
+- name: main | Include variables configuration
+  ansible.builtin.include_tasks:
+    file: variables.yml
+    apply:
+      tags: [firewall, always]
+  tags: [firewall, always]
+
+- name: main | Include IPv4 firewall configuration
+  ansible.builtin.include_tasks:
+    file: ipv4.yml
+    apply:
+      tags: [firewall, ipv4]
+  tags: [firewall, ipv4, connection_tracking, address_lists, mangle, nat, filter, raw]
+
+- name: main | Include IPv6 firewall configuration
+  ansible.builtin.include_tasks:
+    file: ipv6.yml
+    apply:
+      tags: [firewall, ipv6]
+  tags: [firewall, ipv6, address_lists, mangle, nat, filter, raw]
+
+# eof

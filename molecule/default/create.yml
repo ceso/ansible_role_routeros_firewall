@@ -1,0 +1,43 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/default/create.yml
+
+- name: Create
+  hosts: routeros
+  gather_facts: false
+  module_defaults:
+    group/community.routeros.api: "{{ routeros_api }}"
+  tasks:
+    # * QEMU runs directly, not through the start script of the image: its user network gives RouterOS an address
+    # * by DHCP and forwards the API port. Without DNS RouterOS cannot resolve any name outside of the test
+    # * With this podman network every login comes from 192.0.2.2, a neighbor of the router: no route or rule cuts it off
+    - name: create | Start RouterOS
+      containers.podman.podman_container:
+        name: molecule_routeros
+        image: docker.io/mikrotik/chr:7.25.3
+        state: started
+        network: pasta:--host-lo-to-ns-lo
+        dns:
+          - 127.0.0.1
+        ports:
+          - "127.0.0.1:8728:8728"
+        entrypoint: qemu-system-x86_64
+        command:
+          - -nographic
+          - -accel
+          - tcg
+          - -m
+          - "512"
+          - -drive
+          - file=/diskimage/chr-7.25.3.img,format=raw
+          - -nic
+          - user,model=virtio,net=192.0.2.0/24,hostfwd=tcp::8728-:8728
+
+    - name: create | Wait until RouterOS answers
+      community.routeros.api:
+        path: system identity
+      register: __molecule_routeros_result
+      until: __molecule_routeros_result is succeeded
+      retries: 60
+      delay: 2
+
+# eof

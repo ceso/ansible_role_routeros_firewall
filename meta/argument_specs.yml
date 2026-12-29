@@ -1,0 +1,60 @@
+---
+# roles/ansible_role_routeros_firewall/meta/argument_specs.yml
+
+argument_specs:
+  main:
+    short_description: Manage the firewall of RouterOS devices through the API
+    options:
+      routeros_firewall_ipv4_connection_tracking:
+        type: dict
+        required: true
+      routeros_firewall_ipv4_address_list_names:
+        type: list
+        elements: str
+        required: true
+      routeros_firewall_ipv4_address_lists:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv4_mangle_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv4_nat_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv4_filter_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv4_raw_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv6_address_list_names:
+        type: list
+        elements: str
+        required: true
+      routeros_firewall_ipv6_address_lists:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv6_mangle_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv6_nat_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv6_filter_rules:
+        type: list
+        elements: dict
+        required: true
+      routeros_firewall_ipv6_raw_rules:
+        type: list
+        elements: dict
+        required: true
+
+# eof

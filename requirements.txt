@@ -1,0 +1,5 @@
+# roles/ansible_role_routeros_firewall/requirements.txt
+
+librouteros==4.2.2
+
+# eof

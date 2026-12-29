@@ -1,0 +1,19 @@
+---
+# roles/ansible_role_routeros_firewall/meta/main.yml
+
+galaxy_info:
+  author: ceso
+  description: Manage the firewall of RouterOS devices through the API
+  license: MIT
+
+  min_ansible_version: "2.16"
+
+  galaxy_tags:
+    - routeros
+    - mikrotik
+    - firewall
+    - networking
+
+dependencies: []
+
+# eof

@@ -1,0 +1,132 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/validation/converge.yml
+
+- name: Converge
+  hosts: routeros
+  gather_facts: false
+  tasks:
+    - name: converge | Accept valid input
+      ansible.builtin.include_role:
+        name: ansible_role_routeros_firewall
+        tasks_from: variables.yml
+
+    - name: converge | Refuse connection tracking that is no dict
+      block:
+        - name: converge | Validate connection tracking that is no dict
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+          vars:
+            routeros_firewall_ipv4_connection_tracking: "disabled"
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['argument_errors'][0]
+                is search("argument 'routeros_firewall_ipv4_connection_tracking' is of type str")
+
+    - name: converge | Refuse IPv4 address list names that are no list
+      block:
+        - name: converge | Validate IPv4 address list names that are no list
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+          vars:
+            routeros_firewall_ipv4_address_list_names:
+              list: "AL_TEST"
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['argument_errors'][0]
+                is search("argument 'routeros_firewall_ipv4_address_list_names' is of type dict")
+
+    - name: converge | Refuse an IPv4 rule list that is no list
+      block:
+        - name: converge | Validate an IPv4 rule list that is no list
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+          vars:
+            routeros_firewall_ipv4_filter_rules:
+              chain: "input"
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['argument_errors'][0]
+                is search("argument 'routeros_firewall_ipv4_filter_rules' is of type dict")
+
+    - name: converge | Refuse no IPv4 filter rules
+      block:
+        - name: converge | Validate no IPv4 filter rules
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+            tasks_from: variables.yml
+          vars:
+            routeros_firewall_ipv4_filter_rules: []
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['msg']
+                == 'routeros_firewall_ipv4_filter_rules must have rules: an empty table accepts everything.'
+
+    - name: converge | Refuse IPv6 address list names that are no list
+      block:
+        - name: converge | Validate IPv6 address list names that are no list
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+          vars:
+            routeros_firewall_ipv6_address_list_names:
+              list: "AL_TEST"
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['argument_errors'][0]
+                is search("argument 'routeros_firewall_ipv6_address_list_names' is of type dict")
+
+    - name: converge | Refuse an IPv6 rule list that is no list
+      block:
+        - name: converge | Validate an IPv6 rule list that is no list
+          ansible.builtin.include_role:
+            name: ansible_role_routeros_firewall
+          vars:
+            routeros_firewall_ipv6_filter_rules:
+              chain: "input"
+
+        - name: converge | Fail when the input was accepted
+          ansible.builtin.fail:
+            msg: The input was accepted.
+      rescue:
+        - name: converge | Check the error message
+          ansible.builtin.assert:
+            that:
+              - >-
+                ansible_failed_result['argument_errors'][0]
+                is search("argument 'routeros_firewall_ipv6_filter_rules' is of type dict")
+
+# eof

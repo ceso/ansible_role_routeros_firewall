@@ -1,0 +1,28 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/validation/molecule.yml
+
+# * Only runs the validations of the role, which need no RouterOS
+driver:
+  name: default
+
+platforms:
+  - name: routeros
+
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/.."
+  inventory:
+    host_vars:
+      routeros:
+        ansible_connection: local
+        ansible_python_interpreter: "{{ ansible_playbook_python }}"
+        routeros_firewall_ipv4_filter_rules:
+          - chain: "input"
+            action: "accept"
+
+scenario:
+  test_sequence:
+    - converge
+
+# eof

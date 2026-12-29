@@ -1,0 +1,78 @@
+---
+# roles/ansible_role_routeros_firewall/molecule/rule_change/molecule.yml
+
+# * Copy of the default scenario with a prepare step
+driver:
+  name: default
+
+platforms:
+  - name: routeros
+
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/.."
+  playbooks:
+    create: ../default/create.yml
+    destroy: ../default/destroy.yml
+  inventory:
+    host_vars:
+      routeros:
+        ansible_connection: local
+        ansible_python_interpreter: "{{ ansible_playbook_python }}"
+        # * Login of a new RouterOS, only reachable from this machine
+        routeros_api:
+          hostname: "127.0.0.1"
+          port: 8728
+          username: "admin"
+          password: ""
+          tls: false
+        routeros_firewall_ipv4_connection_tracking:
+          loose-tcp-tracking: false
+        routeros_firewall_ipv4_address_list_names:
+          - "AL_TEST"
+        routeros_firewall_ipv4_address_lists:
+          - list: "AL_TEST"
+            address: "192.0.2.0/24"
+            comment: "test network"
+        routeros_firewall_ipv4_filter_rules:
+          - chain: "input"
+            action: "accept"
+            connection-state: "established,related,untracked"
+            comment: "accept established"
+          - chain: "input"
+            action: "accept"
+            src-address-list: "AL_TEST"
+            comment: "accept test network"
+          - chain: "input"
+            action: "drop"
+            comment: "drop input"
+          - chain: "forward"
+            action: "drop"
+            comment: "drop forward"
+        routeros_firewall_ipv4_nat_rules:
+          - chain: "srcnat"
+            action: "masquerade"
+            src-address: "198.51.100.0/24"
+            comment: "masquerade test network"
+        routeros_firewall_ipv4_mangle_rules:
+          - chain: "prerouting"
+            action: "passthrough"
+            comment: "passthrough prerouting"
+        routeros_firewall_ipv4_raw_rules:
+          - chain: "prerouting"
+            action: "accept"
+            src-address-list: "AL_TEST"
+            comment: "accept test network raw"
+
+scenario:
+  test_sequence:
+    - destroy
+    - create
+    - prepare
+    - converge
+    - idempotence
+    - verify
+    - destroy
+
+# eof

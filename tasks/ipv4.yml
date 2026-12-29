@@ -1,0 +1,61 @@
+---
+# roles/ansible_role_routeros_firewall/tasks/ipv4.yml
+
+# * Order matters: the rules use the address lists, and the drops of raw come last, once filter accepts the running API connection
+- name: ipv4 | Configure IPv4 connection tracking
+  community.routeros.api_modify:
+    path: ip firewall connection tracking
+    data:
+      - "{{ routeros_firewall_ipv4_connection_tracking }}"
+    handle_entries_content: remove_as_much_as_possible
+  tags: [connection_tracking]
+
+- name: ipv4 | Configure IPv4 address lists
+  community.routeros.api_modify:
+    path: ip firewall address-list
+    data: "{{ routeros_firewall_ipv4_address_lists }}"
+    restrict:
+      - field: list
+        values: "{{ routeros_firewall_ipv4_address_list_names }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [address_lists]
+
+- name: ipv4 | Configure IPv4 mangle rules
+  community.routeros.api_modify:
+    path: ip firewall mangle
+    data: "{{ routeros_firewall_ipv4_mangle_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [mangle]
+
+- name: ipv4 | Configure IPv4 NAT rules
+  community.routeros.api_modify:
+    path: ip firewall nat
+    data: "{{ routeros_firewall_ipv4_nat_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [nat]
+
+- name: ipv4 | Configure IPv4 filter rules
+  community.routeros.api_modify:
+    path: ip firewall filter
+    data: "{{ routeros_firewall_ipv4_filter_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [filter]
+
+- name: ipv4 | Configure IPv4 raw rules
+  community.routeros.api_modify:
+    path: ip firewall raw
+    data: "{{ routeros_firewall_ipv4_raw_rules }}"
+    handle_absent_entries: remove
+    handle_entries_content: remove_as_much_as_possible
+    ensure_order: true
+  tags: [raw]
+
+# eof

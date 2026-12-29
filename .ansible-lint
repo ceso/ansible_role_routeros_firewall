@@ -1,0 +1,12 @@
+---
+# roles/ansible_role_routeros_firewall/.ansible-lint
+
+skip_list:
+  # * Task names start with the name of their file
+  - name[casing]
+  # * Variables start with routeros_firewall_, not with the whole role name
+  - var-naming[no-role-prefix]
+  # * The tests compare whole error messages of the role
+  - yaml[line-length]
+
+# eof
